@@ -130,9 +130,6 @@ func _process(delta):
 			current_scene.get_node("Menu").visible = true
 			pause_level()
 			is_menu = true
-			if menu_external_saves:
-				current_scene.get_node("Menu").get_node("%Save_files_list").select(save_index)
-				current_scene.get_node("Menu").get_node("%Save_files_list").grab_focus()
 
 func set_save(save_data):
 	stop_level()

@@ -16,6 +16,7 @@ func _ready():
 	$%sliderAudio.value = db_to_linear(AudioServer.get_bus_volume_db(audio_bus))
 	%TabBar.set_tab_hidden(1, !Global.menu_external_saves)
 	%TabBar.set_tab_hidden(2, !Global.menu_level_editor)
+	$%toggleFullScreen.grab_focus.call_deferred()
 
 func init(list_save_files):
 	$"%toggleFullScreen".button_pressed = (DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
@@ -39,6 +40,30 @@ func init(list_save_files):
 		var idx = %Save_files_list.add_item(clean_text, color_texture)
 		%Save_files_list.set_item_tooltip_enabled(idx, false)
 
+func _input(event):
+	if event is InputEventJoypadButton:
+		if !event.pressed:
+			if event.button_index == JOY_BUTTON_LEFT_SHOULDER:
+				%TabBar.select_previous_available()
+				%TabBar.grab_focus()
+			if event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
+				%TabBar.select_next_available()
+				%TabBar.grab_focus()
+
+func _on_visibility_changed() -> void:
+	if visible:
+		var current_tab = get_node("%TabContainer").get_current_tab_control()
+		if current_tab.name == "Settings":
+			%"toggleFullScreen".grab_focus()
+		if current_tab.name == "Save_files_list" && Global.menu_external_saves:
+			get_node("%Save_files_list").select(Global.save_index)
+			get_node("%Save_files_list").grab_focus()
+
+func _on_tab_bar_tab_changed(tab: int) -> void:
+	$"Control/VBoxContainer/TabContainer".current_tab = tab
+	var current_tab = get_node("%TabContainer").get_current_tab_control()
+	if current_tab.name == "Save_files_list" && Global.menu_external_saves:
+		get_node("%Save_files_list").select(Global.save_index)
 
 func _on_save_files_list_item_activated(index):
 	Global.set_save(save_files[index])
@@ -47,7 +72,6 @@ func _on_save_files_list_item_activated(index):
 	visible = false
 	Global.is_menu = false
 
-
 func _on_save_files_list_item_selected(index):
 	if Global.has_touch_screen:
 		Global.set_save(save_files[index])
@@ -55,7 +79,6 @@ func _on_save_files_list_item_selected(index):
 		Global.unpause_level()
 		visible = false
 		Global.is_menu = false
-
 
 func exit_menu():
 	Global.unpause_level()
@@ -72,10 +95,6 @@ func on_resize_window():
 	# print(DisplayServer.screen_get_size())
 	# print((DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN))
 	$"%toggleFullScreen".button_pressed = (DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
-
-
-func _on_tab_bar_tab_changed(tab: int) -> void:
-	$"Control/VBoxContainer/TabContainer".current_tab = tab
 
 func _on_toggle_audio_toggled(toggled_on: bool) -> void:
 	if toggled_on:

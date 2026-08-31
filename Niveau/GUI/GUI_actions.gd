@@ -36,7 +36,7 @@ func init_no_item():
 	else:
 		$action_description.text = no_item_action
 	
-	var events = InputMap.action_get_events(no_item_action)	
+	var events = InputMap.action_get_events(no_item_action)
 	if global_input_type == "xbox":
 		# is there a controller input?
 		for event in events:
@@ -144,7 +144,7 @@ func _process(delta):
 
 
 func _get_property_list():
-	InputMap.load_from_project_settings()
+	#InputMap.load_from_project_settings() # forgor why
 	var actions = InputMap.get_actions()
 	var hint_string = ""
 	for a in actions:
