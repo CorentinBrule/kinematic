@@ -71,8 +71,8 @@ func _ready():
 			time_dependent_effects.append(effect)
 		
 func _process(_delta):
-	$Bass.pitch = remap(avatar.position.y,344,40,0.95,1.02)
-	$Main.pitch = remap(avatar.position.y,344,40,0.95,1.02)
+	$Bass.pitch = remap(avatar.position.y, 344, 40, 0.95, 1.02)
+	$Main.pitch = remap(avatar.position.y, 344, 40, 0.95, 1.02)
 	if camera.zoom_val > 0.5:
 		visibility_fade = lerpf(visibility_fade,1,0.01)
 		modulate = Color(1,1,1,visibility_fade)
@@ -90,15 +90,15 @@ func _on_beat():
 	active_interatives = []
 	
 	if !paused:
-		#select_collumn(step:)
+		#select_collumn(step)
 		select_collumn_invert(step)
-		#select_row(step)
+		# select_row(step)
 		## faire avancer l'étape du séquenceur
-		step = (step+1)%nsize # boucle sur la grille (si grille carrée)
+		step = (step + 1) % nsize # boucle sur la grille (si grille carrée)
 	
 	for cell in cells:
 		# corrige le décalage des cellules de la tilemap qui commencent après le mur 
-		var cell_in_tilemap = Vector2i(cell.x+cell_offset,cell.y+cell_offset)
+		var cell_in_tilemap = Vector2i(cell.x + cell_offset, cell.y + cell_offset)
 		var interactives = tilemap.all_objs
 		for interactive in interactives:
 			if interactive.position == tilemap.map_to_local(cell_in_tilemap):
@@ -106,14 +106,13 @@ func _on_beat():
 				continue
 		if tilemap.get_cell_source_id(cell_in_tilemap) == 0:
 			active_cells.append(cell)
-		
 	var next_bass_notes = []
 	for cell in active_cells:
 		next_bass_notes.append(notes[cell.y])
 	var next_main_notes = []
 	for cell in active_interatives:  
-		next_main_notes.append(notes[cell.y]*2) 
-	
+		next_main_notes.append(notes[cell.y] * 2) 
+	# next_bass_notes.shuffle()
 	#$Bass.set_notes(next_bass_notes)
 	arpeggio($Bass, next_bass_notes)
 	#$Main.set_notes(next_main_notes)
@@ -123,7 +122,7 @@ func _on_beat():
 		#$Main.set_notes([note])
 	
 	var dist = avatar.position.distance_to(trigger_end.position)
-	$Beat.wait_time = remap(dist,441,20,1.0,0.25) # il faut aussi changer les effets dépendant du temps sur le BUS
+	$Beat.wait_time = remap(dist, 441, 20, 1.0, 0.25) # il faut aussi changer les effets dépendant du temps sur le BUS
 	#for effect in time_dependent_effects:
 		#if effect is AudioEffectDelay:
 			#effect.tap1_delay_ms = beat.wait_time*1000 / 4
@@ -144,17 +143,17 @@ func arpeggio(instrument, notes_list):
 ## "motif" du séquenceur colonne par colonne
 func select_collumn(num):
 	for r in range(nsize):
-		cells.append(Vector2i(num,r))
+		cells.append(Vector2i(num, r))
 		#var ncell = num + nsize*r
 func select_collumn_invert(num):
 	for r in range(nsize):
-		cells.append(Vector2i(nsize-num,r))
+		cells.append(Vector2i(nsize - num - 1, r))
 		#var ncell = num + nsize*r
 
 ## "motif" du séquenceur ligne par ligne
 func select_row(num):
 	for c in range(nsize):
-		cells.append(Vector2i(c,num))
+		cells.append(Vector2i(c, num))
 		#var ncell = num*nsize + c
 		#select(ncell,false)
 
@@ -162,9 +161,9 @@ func show_selection(delay = 0):
 	await get_tree().create_timer(delay).timeout
 	deselect_all()
 	for c in cells:
-		select(c.y*nsize + c.x,false)
+		select(c.y * nsize + c.x, false)
 
-func frequence(note:float,fondamentale=440.0):
+func frequence(note:float, fondamentale=440.0):
 	return fondamentale * pow(pow(2,1/12),note)
 
 func mute_all():

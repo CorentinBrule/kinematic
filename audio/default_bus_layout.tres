@@ -48,6 +48,9 @@ db = 3
 [sub_resource type="AudioEffectEQ" id="AudioEffectEQ_j3pel"]
 resource_name = "EQ"
 
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_sj8iw"]
+resource_name = "Compressor"
+
 [sub_resource type="AudioEffectEQ" id="AudioEffectEQ_g28q7"]
 resource_name = "EQ"
 band_db/32_hz = -1.7
@@ -88,6 +91,9 @@ resource_name = "LowPassFilter"
 cutoff_hz = 3700.0
 db = 3
 
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_73ea7"]
+resource_name = "Compressor"
+
 [sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_g28q7"]
 resource_name = "SpectrumAnalyzer"
 
@@ -120,7 +126,7 @@ bus/0/effect/1/enabled = false
 bus/0/effect/2/effect = SubResource("AudioEffectPitchShift_j3pel")
 bus/0/effect/2/enabled = false
 bus/0/effect/3/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
-bus/0/effect/3/enabled = true
+bus/0/effect/3/enabled = false
 bus/1/name = &"Bass"
 bus/1/solo = false
 bus/1/mute = false
@@ -143,8 +149,10 @@ bus/1/effect/6/effect = SubResource("AudioEffectEQ_j3pel")
 bus/1/effect/6/enabled = false
 bus/1/effect/7/effect = SubResource("AudioEffectPitchShift_j3pel")
 bus/1/effect/7/enabled = false
-bus/1/effect/8/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
-bus/1/effect/8/enabled = true
+bus/1/effect/8/effect = SubResource("AudioEffectCompressor_sj8iw")
+bus/1/effect/8/enabled = false
+bus/1/effect/9/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
+bus/1/effect/9/enabled = true
 bus/2/name = &"Main"
 bus/2/solo = false
 bus/2/mute = false
@@ -163,8 +171,10 @@ bus/2/effect/4/effect = SubResource("AudioEffectAmplify_g28q7")
 bus/2/effect/4/enabled = true
 bus/2/effect/5/effect = SubResource("AudioEffectLowPassFilter_n8wo2")
 bus/2/effect/5/enabled = true
-bus/2/effect/6/effect = SubResource("AudioEffectSpectrumAnalyzer_g28q7")
-bus/2/effect/6/enabled = true
+bus/2/effect/6/effect = SubResource("AudioEffectCompressor_73ea7")
+bus/2/effect/6/enabled = false
+bus/2/effect/7/effect = SubResource("AudioEffectSpectrumAnalyzer_g28q7")
+bus/2/effect/7/enabled = true
 bus/3/name = &"Sfx"
 bus/3/solo = false
 bus/3/mute = false

@@ -26,6 +26,7 @@ var color_picker = {
 }
 
 var avatar
+var sequencer = false
 
 var has_touch_screen = false
 var input_type = "keyboard"
@@ -52,6 +53,10 @@ func _ready():
 	save_folder_path = current_scene.save_folder_path
 	
 	avatar = current_scene.get_node(Avatar_path)
+	
+	if current_scene.get_node("Niveau").has_node("Sequencer"):
+		sequencer = current_scene.get_node("Niveau/Sequencer")
+	
 	if DisplayServer.is_touchscreen_available():
 		has_touch_screen = true
 	
@@ -156,7 +161,12 @@ func prev_save():
 func stop_level():
 	pause_level()
 	current_scene.get_node(Niveau_path).clean_death_marks()
-
+	
+	if sequencer: 
+		sequencer.restart()
+		sequencer.mute_all()
+		sequencer.paused = true
+		
 func pause_level():
 	get_tree().paused = true
 
@@ -181,6 +191,10 @@ func init_level():
 	
 	var camera = current_scene.get_node(Camera_path)
 	camera.init()
+	
+	if sequencer: 
+		sequencer.paused = false
+		sequencer.unmute_all()
 
 
 func list_files_in_directory(path):

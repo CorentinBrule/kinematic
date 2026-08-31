@@ -100,16 +100,16 @@ z_as_relative = false
 position = Vector2(0, 161)
 script = ExtResource("3_1yhx7")
 VU_COUNT = 100
-FREQ_MAX = 5525.0
+FREQ_MAX = 5000.0
 MIN_DB = 100
 color = Color(1, 1, 1, 1)
 audio_bus = 1
 
 [node name="Spectrum_main" type="Node2D" parent="." unique_id=672886845]
-position = Vector2(0, 322)
+position = Vector2(0, 161)
 script = ExtResource("3_1yhx7")
 VU_COUNT = 100
-FREQ_MAX = 5525.0
+FREQ_MAX = 5000.0
 MIN_DB = 100
 color = Color(1, 1, 0, 1)
 audio_bus = 2
@@ -118,7 +118,6 @@ audio_bus = 2
 bus = &"Bass"
 wave_form = "sine"
 texture = 1.5
-gain_type = "by_voices"
 gain = 1.0
 
 [node name="Main" parent="." unique_id=2043206173 instance=ExtResource("6_1g223")]

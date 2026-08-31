@@ -84,7 +84,7 @@ func _fill_buffer():
 				osc = 4.0 * abs(v.phase - 0.5 * texture) - 1.0 
 			# enveloppe simple
 			if v.target_amp > v.amp:
-				v.amp = lerp(v.amp, v.target_amp, 0.01)
+				v.amp = lerp(v.amp, v.target_amp, 0.001)
 			else:
 				v.amp = lerp(v.amp, v.target_amp, 0.002)
 		
