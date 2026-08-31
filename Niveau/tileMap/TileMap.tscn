@@ -53,9 +53,9 @@ text = "ABCDEFGHIJKLMNOPQRST"
 
 [node name="LabelVertical" type="Label" parent="Repères" unique_id=91565630]
 offset_left = 353.0
-offset_top = 27.0
+offset_top = 25.0
 offset_right = 386.0
-offset_bottom = 359.0
+offset_bottom = 360.75
 theme = ExtResource("4_eqf7u")
 theme_override_constants/line_spacing = -28
 theme_override_fonts/font = SubResource("FontVariation_qposp")

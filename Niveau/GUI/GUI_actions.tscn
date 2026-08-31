@@ -20,8 +20,8 @@ data = {
 image = SubResource("Image_cowib")
 
 [node name="Gui_actions" type="HBoxContainer" unique_id=1235312157]
-offset_right = 94.0
-offset_bottom = 28.0
+offset_right = 95.0
+offset_bottom = 32.0
 theme_override_constants/separation = 0
 script = ExtResource("1_55u5d")
 no_item_action = false
@@ -29,19 +29,19 @@ metadata/_edit_horizontal_guides_ = [16.0, 13.0, 4.0, 21.0, 32.0]
 metadata/_edit_vertical_guides_ = [-32.0, -27.0, -5.0, -16.0]
 
 [node name="input_display" type="Control" parent="." unique_id=1011148929]
-layout_direction = 2
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+layout_direction = 2
 
 [node name="input_label" type="Label" parent="input_display" unique_id=714933013]
 unique_name_in_owner = true
 z_index = 1
-layout_direction = 3
 layout_mode = 0
 offset_top = -1.0
 offset_right = 32.0
 offset_bottom = 20.0
+layout_direction = 3
 theme_override_fonts/font = ExtResource("4_0refe")
 theme_override_font_sizes/font_size = 10
 text = "A"

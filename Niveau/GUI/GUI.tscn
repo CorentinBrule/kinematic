@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cck4nwh5ow7j" path="res://Niveau/GUI/GUI_actions_touch.tscn" id="4_2oh6y"]
 [ext_resource type="FontFile" uid="uid://blgdofojrs8aa" path="res://assets/DepartureMono-Regular.otf" id="4_dnjic"]
 [ext_resource type="FontVariation" uid="uid://b6qs461mfqut4" path="res://assets/FT88-italic.tres" id="5_0x5pt"]
+[ext_resource type="FontFile" uid="uid://xqhll8ho4tus" path="res://assets/FT88-Italic.otf" id="5_a5gms"]
 [ext_resource type="Texture2D" uid="uid://b4rryk4y7dcbt" path="res://assets/tile_16x16_debug_grid.png" id="7_51k5t"]
 [ext_resource type="PackedScene" uid="uid://ldfc7f3h1ymm" path="res://Niveau/GUI/GUI_actions.tscn" id="7_ltwpa"]
 
@@ -15,6 +16,12 @@ spacing_glyph = 2
 spacing_space = 2
 spacing_bottom = 4
 baseline_offset = -0.2
+
+[sub_resource type="FontVariation" id="FontVariation_27rm3"]
+base_font = ExtResource("5_a5gms")
+spacing_glyph = 2
+spacing_space = 2
+baseline_offset = -0.25
 
 [sub_resource type="GDScript" id="13"]
 
@@ -78,6 +85,7 @@ clip_contents = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/normal_font = SubResource("FontVariation_0x5pt")
+theme_override_fonts/italics_font = SubResource("FontVariation_27rm3")
 bbcode_enabled = true
 text = "[color=blue]bla[/color] [i]bla[/i] bla bla î bla bla bla
 oui î"
@@ -130,8 +138,8 @@ size_flags_horizontal = 0
 size_flags_vertical = 10
 
 [node name="GUI_actions_touch" parent="outGameGUI/HBoxContainer_droit/VBoxContainer/ActionsContainerTouch" unique_id=1317151985 instance=ExtResource("4_2oh6y")]
-layout_direction = 3
 layout_mode = 2
+layout_direction = 3
 metadata/_edit_horizontal_guides_ = [16.0]
 
 [node name="Label" type="MarginContainer" parent="outGameGUI/HBoxContainer_droit/VBoxContainer" unique_id=2055011912]
