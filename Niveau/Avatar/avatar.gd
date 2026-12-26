@@ -61,6 +61,8 @@ func _ready():
 func init():
 	start_position_ingame = start_position
 	position = start_position
+	$Color.global_position.x = round(start_position.x) - 8
+	$Color.global_position.y = round(start_position.y) - 8
 	my_color = int(my_color)
 	color_bonus  = (my_color + 1)%3
 	color_malus = my_color - 1
@@ -82,17 +84,18 @@ func _physics_process(delta):
 		if get_slide_collision_count() > 3:
 			print("stuck")
 			position = old_pos
-			get_node("AnimationDéplacement").seek(1,true)
+			#get_node("AnimationDéplacement").seek(1,true)
 		elif tileMap.get_cell_source_id(tileMap.local_to_map(position)) != -1 or walls.get_cell_source_id(tileMap.local_to_map(position)) != -1:
 			print("inside")
 			position = old_pos
-			get_node("AnimationDéplacement").seek(1,true)
+			#get_node("AnimationDéplacement").seek(1,true)
 		else:
 			old_pos = position
 		
 		# interaction with blocks
 		for c in range(get_slide_collision_count()): 
 			var collision = get_slide_collision(c)
+			#print(collision.get_collider())
 			if collision.get_collider() != null:
 				var collider = collision.get_collider()
 				#print(collision.collider)
@@ -173,7 +176,16 @@ func _physics_process(delta):
 		set_up_direction(Vector2(0, -1))
 		move_and_slide()
 		velocity = velocity
+		
+		# Pixel perfect render
+		#position = round(position)
+		$Color.global_position.x = round(global_position.x) - 8
+		$Color.global_position.y = round(global_position.y) - 8
+		#$Color.global_position.x = snapped(global_position.x - 8, 2)
+		#$Color.global_position.y = snapped(global_position.y - 8, 2)
+		
 	else:
+		## move on editor
 		if start_position != position:
 			start_position = position
 
@@ -187,7 +199,6 @@ func touch_same(collision):
 	print("same")
 	bounce(collision)
 	if sequencer:
-		print("allo")
 		var tile = sequencer.tilemap.local_to_map(collision.get_collider().position).y - sequencer.cell_offset
 		var note = sequencer.notes[tile]
 		#bon faut vraiment mettre en place un vrai synthé avec touche, vélocité...
@@ -201,13 +212,17 @@ func touch_bonus(collision):
 	on_air_time = 0
 	
 	gravity = 0
+	
+	if is_on_floor():
+		velocity.x /= 1.3
+		velocity.y /= 1.3
 	if is_on_wall():
 		if Input.is_action_pressed("move_up"):
 			velocity.y = -20
 		if Input.is_action_pressed("move_bottom"):
 			velocity.y = 20
 		else:
-			velocity.y /= 1.1
+			velocity.y /= 1.15      
 	if is_on_ceiling() and Input.is_action_pressed("move_bottom"):
 		velocity.y = 1
 	
@@ -248,7 +263,7 @@ func death(collision=false):
 	set_process_input(false)
 	velocity = Vector2(0,0)
 	hide()
-	
+	#$Color.global_position = global_position
 	if collision:
 		var death_mark_scene = load("res://Niveau/deathMark.tscn")
 		var death_mark = death_mark_scene.instantiate()
@@ -267,6 +282,8 @@ func life():
 	velocity = Vector2(0,0)
 	position = start_position_ingame
 	old_pos = start_position_ingame
+	$Color.global_position.x = round(global_position.x) - 8
+	$Color.global_position.y = round(global_position.y) - 8
 	set_process(true)
 	set_physics_process(true)
 	set_process_input(true)

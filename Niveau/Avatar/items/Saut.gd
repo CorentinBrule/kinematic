@@ -32,6 +32,7 @@ func physics_process(delta):
 		
 		if avatar.colle or (avatar.touching_bonus and avatar.is_on_wall()):
 			avatar.colle = false
+			avatar.on_air_time = JUMP_MAX_AIRBORNE_TIME # no "coyote time" on climbing to avoid additional jump
 			avatar.velocity.x += -avatar.physic_direction*100
 
 		avatar.jumping = true

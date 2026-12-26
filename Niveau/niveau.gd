@@ -76,6 +76,8 @@ func next_level():
 
 	while ($GUI.is_text_transition or $TileMap.is_level_transition):
 		$Avatar.position = $Avatar.position.move_toward($Trigger_end.position + $Trigger_end/CollisionShape2D.get_shape().extents, 0.5)
+		$Avatar/Color.global_position.x = round($Avatar.global_position.x) - 8
+		$Avatar/Color.global_position.y = round($Avatar.global_position.y) - 8
 		await get_tree().create_timer(0.05).timeout
 	 
 	$Camera2D.auto_cam = true

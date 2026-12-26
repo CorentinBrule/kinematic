@@ -36,7 +36,7 @@ func physics_process(delta):
 	if Input.is_action_just_pressed("Sauter"):
 		if avatar.colle:
 			avatar.colle = false
-			avatar.velocity.x = avatar.physic_direction * -100
+			avatar.velocity.x = avatar.physic_direction * -80
 	
 	if avatar.colle:
 		avatar.velocity.x = 0
