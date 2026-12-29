@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dvvji6wke8kuh" path="res://Niveau/tileMap/TileMap.tscn" id="10"]
 [ext_resource type="Script" uid="uid://d3vy7wxnq3en3" path="res://tools.gd" id="12"]
 [ext_resource type="PackedScene" uid="uid://ctib5rstfc51r" path="res://Menu.tscn" id="12_a6blm"]
+[ext_resource type="PackedScene" uid="uid://k67td8mpee00" path="res://Niveau/Avatar/items/DoubleSauter.tscn" id="12_ygcwj"]
 [ext_resource type="PackedScene" uid="uid://bv8f3ug26dye0" path="res://audio/Sequencer.tscn" id="13_a6blm"]
 
 [node name="Jeu" type="Node" unique_id=623389258]
@@ -56,33 +57,35 @@ glue_delay = 1.0
 xbox_button = "RB"
 metadata/_edit_lock_ = true
 
-[node name="Détruire" parent="Niveau/Avatar" unique_id=475182210 instance=ExtResource("6")]
-xbox_button = "B"
-metadata/_edit_lock_ = true
-
 [node name="Planer" parent="Niveau/Avatar" unique_id=2077654964 instance=ExtResource("9")]
 plane_time_max = 100.0
 plane_effect = 2.0
 xbox_button = "LT"
 metadata/_edit_lock_ = true
 
-[node name="Se protéger" parent="Niveau/Avatar" unique_id=291134350 instance=ExtResource("3")]
-xbox_button = "X"
-metadata/_edit_lock_ = true
-
-[node name="Se téléporter" parent="Niveau/Avatar" unique_id=1355889284 instance=ExtResource("4")]
-tp_distance = 31.0
-tp_cooldown = 50.0
-xbox_button = "Y"
-metadata/_edit_lock_ = true
-
-[node name="Se propulser" parent="Niveau/Avatar" unique_id=1990406210 instance=ExtResource("7")]
+[node name="Propulser" parent="Niveau/Avatar" unique_id=1990406210 instance=ExtResource("7")]
 position = Vector2(0, 5)
 energy_regen = 5.0
 jetpack_power = 10.0
 time_to_regen = 10.0
 maximum_vertical_speed = -110.0
 xbox_button = "RT"
+metadata/_edit_lock_ = true
+
+[node name="Téléporter" parent="Niveau/Avatar" unique_id=1355889284 instance=ExtResource("4")]
+xbox_button = "Y"
+metadata/_edit_lock_ = true
+
+[node name="Double Sauter" parent="Niveau/Avatar" unique_id=986407558 instance=ExtResource("12_ygcwj")]
+xbox_button = "A"
+metadata/_edit_lock_ = true
+
+[node name="Détruire" parent="Niveau/Avatar" unique_id=475182210 instance=ExtResource("6")]
+xbox_button = "B"
+metadata/_edit_lock_ = true
+
+[node name="Protéger" parent="Niveau/Avatar" unique_id=291134350 instance=ExtResource("3")]
+xbox_button = "X"
 metadata/_edit_lock_ = true
 
 [node name="Sequencer" parent="." unique_id=2035718394 instance=ExtResource("13_a6blm")]

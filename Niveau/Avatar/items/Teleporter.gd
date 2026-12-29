@@ -55,6 +55,6 @@ func teleportation(direction):
 	tween.tween_property(avatar.get_node("Color"),"offset_transform_scale:x", 1, anim_time)
 	tween.parallel().tween_property(avatar.get_node("Color"),"offset_transform_position:x", 0, anim_time)
 	#if avatar.get_slide_collision_count() > 3:
-		#tween.kill()
+	#	tween.kill()
 	#elif tileMap.get_cell_source_id(tileMap.local_to_map(position)) != -1 or tileMap.get_node("Walls").get_cell_source_id(tileMap.local_to_map(position)) != -1:
-		#tween.kill()
+	#	tween.kill()

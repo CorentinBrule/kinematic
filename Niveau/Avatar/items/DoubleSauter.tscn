@@ -5,7 +5,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dpqbj"]
 
-[node name="DoubleSauter" type="Node2D" unique_id=986407558]
+[node name="Double Sauter" type="Node2D" unique_id=986407558]
 script = ExtResource("1_dpqbj")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=51518635]

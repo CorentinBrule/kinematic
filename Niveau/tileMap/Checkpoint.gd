@@ -1,6 +1,7 @@
 extends Area2D
 
 var active = false
+@onready var avatar = get_parent().get_parent().get_node("Avatar")
 
 func _ready():
 	pass
@@ -16,11 +17,12 @@ func _on_Trigger_body_entered(body):
 
 func action():
 	var new_pos = Vector2(position.x , position.y)
-	get_parent().get_parent().get_node("Avatar").start_position_ingame = new_pos 
+	avatar.start_position_ingame = new_pos 
+	avatar.start_color = avatar.color
 
 func activate(body):
 	active = true
-	modulate = body.colors_val[body.my_color]
+	modulate = body.colors_val[body.color]
 
 func deactive():
 	active = false

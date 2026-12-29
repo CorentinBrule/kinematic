@@ -40,7 +40,7 @@
 				}
 			},
 			{
-				"name": "Se protéger",
+				"name": "Protéger",
 				"properties": {
 					"_cooldown_time": 0.2,
 					"_effect_time": 0.5,
@@ -48,7 +48,7 @@
 				}
 			},
 			{
-				"name": "Se téléporter",
+				"name": "Téléporter",
 				"properties": {
 					"tp_cooldown": 50.0,
 					"tp_distance": 31.0,
@@ -56,7 +56,7 @@
 				}
 			},
 			{
-				"name": "Se propulser",
+				"name": "Propulser",
 				"properties": {
 					"energy_max": 100.0,
 					"energy_regen": 5.0,

@@ -9,8 +9,8 @@ var recall
 
 # Called when the node enters the scene tree for the first time.
 func _init():
-	keyboard_key_name = "Z"
-	keyboard_key_scancode = OS.find_keycode_from_string("z")
+	keyboard_key_name = "B"
+	keyboard_key_scancode = OS.find_keycode_from_string("b")
 	has_cooldown = true
 	recall = tp_cooldown
 	# noms de variables et leur valeur par défaut au reset
@@ -33,13 +33,10 @@ func physics_process(delta):
 	if action and recall > tp_cooldown and activated_for_jump < max_actions_per_jump:
 		activated_for_jump += 1
 		if Input.is_action_pressed("move_up"):
-			avatar.get_node("AnimationDéplacement").play("téléportation_haut",-1,2,false)
 			teleportation(-1)
 		elif Input.is_action_pressed("move_bottom"):
-			avatar.get_node("AnimationDéplacement").play("téléportation_bas",-1,2,false)
 			teleportation(1)
 		else:
-			avatar.get_node("AnimationDéplacement").play("téléportation_haut",-1,2,false)
 			teleportation(-1)
 		recall = 0
 	recall+=1
@@ -47,3 +44,16 @@ func physics_process(delta):
 func teleportation(direction):
 	avatar.old_pos = avatar.position
 	avatar.position.y += direction * tp_distance
+	
+	if avatar.velocity.y > 0:
+		avatar.velocity.y = -1
+	
+	var anim_scale = tp_distance / avatar.get_node("Color").size.y
+	var anim_time = 0.5
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(avatar.get_node("Color"),"offset_transform_scale:y", anim_scale, 0.0)
+	tween.tween_property(avatar.get_node("Color"),"offset_transform_position:y", avatar.get_node("Color").size.y/2 * -direction, 0.0)
+	tween.tween_property(avatar.get_node("Color"),"offset_transform_scale:y", 1, anim_time)
+	tween.parallel().tween_property(avatar.get_node("Color"),"offset_transform_position:y", 0, anim_time)

@@ -63,7 +63,7 @@ func update_all_objs(reverse:bool = false):
 		else:
 			square.hide()
 			all_objs.append(square)
-	for checkpoint in find_children("Trigger*","",false,false):
+	for checkpoint in find_children("Checkpoint*","",false,false):
 		if reverse:
 			all_objs.push_front(checkpoint)
 		else:
