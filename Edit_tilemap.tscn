@@ -1359,6 +1359,7 @@ anchor_bottom = 1.0
 offset_left = -107.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 alignment = 2
 
 [node name="Tiles" type="ItemList" parent="RightPanel" unique_id=391212705]
