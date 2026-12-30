@@ -2,7 +2,7 @@
 	"character": {
 		"properties": {
 			"GRAVITY": 500.0,
-			"color": 2,
+			"_color": 2,
 			"start_position": "(344.0, 344.0)"
 		},
 		"stuff": [
@@ -23,36 +23,12 @@
 				}
 			},
 			{
-				"name": "Détruire",
-				"properties": {
-					"_cooldown_time": 0.2,
-					"_effect_time": 0.5,
-					"xbox_button": "B"
-				}
-			},
-			{
 				"name": "Planer",
 				"properties": {
 					"infinite": true,
 					"plane_effect": 2.0,
 					"plane_time_max": 100.0,
 					"xbox_button": "LT"
-				}
-			},
-			{
-				"name": "Protéger",
-				"properties": {
-					"_cooldown_time": 0.2,
-					"_effect_time": 0.5,
-					"xbox_button": "X"
-				}
-			},
-			{
-				"name": "Téléporter",
-				"properties": {
-					"tp_cooldown": 50.0,
-					"tp_distance": 31.0,
-					"xbox_button": "Y"
 				}
 			},
 			{
@@ -69,11 +45,35 @@
 				}
 			},
 			{
-				"name": "Double sauter",
+				"name": "Téléporter",
+				"properties": {
+					"tp_cooldown": 50.0,
+					"tp_distance": 32.0,
+					"xbox_button": "Y"
+				}
+			},
+			{
+				"name": "Double Sauter",
 				"properties": {
 					"tp_cooldown": 50.0,
 					"tp_distance": 31.0,
-					"xbox_button": "LB"
+					"xbox_button": "A"
+				}
+			},
+			{
+				"name": "Détruire",
+				"properties": {
+					"_cooldown_time": 0.2,
+					"_effect_time": 0.5,
+					"xbox_button": "X"
+				}
+			},
+			{
+				"name": "Protéger",
+				"properties": {
+					"_cooldown_time": 0.2,
+					"_effect_time": 0.5,
+					"xbox_button": "B"
 				}
 			}
 		]
@@ -83,6 +83,26 @@
 			"id": 0,
 			"x": 7,
 			"y": 14
+		},
+		{
+			"id": 4,
+			"x": 3,
+			"y": 5
+		},
+		{
+			"id": 0,
+			"x": 3,
+			"y": 6
+		},
+		{
+			"id": 0,
+			"x": 5,
+			"y": 9
+		},
+		{
+			"id": 0,
+			"x": 6,
+			"y": 12
 		},
 		{
 			"id": 0,
@@ -125,12 +145,17 @@
 			"y": 21
 		},
 		{
-			"id": 1,
+			"id": 2,
 			"x": 17,
 			"y": 21
 		},
 		{
-			"id": 2,
+			"id": 0,
+			"x": 6,
+			"y": 11
+		},
+		{
+			"id": 1,
 			"x": 15,
 			"y": 21
 		},
@@ -143,41 +168,6 @@
 			"id": 4,
 			"x": 13,
 			"y": 21
-		},
-		{
-			"id": 0,
-			"x": 3,
-			"y": 6
-		},
-		{
-			"id": 4,
-			"x": 3,
-			"y": 5
-		},
-		{
-			"id": 0,
-			"x": 6,
-			"y": 12
-		},
-		{
-			"id": 0,
-			"x": 6,
-			"y": 11
-		},
-		{
-			"id": 0,
-			"x": 5,
-			"y": 9
-		},
-		{
-			"id": 2,
-			"x": 12,
-			"y": 10
-		},
-		{
-			"id": 1,
-			"x": 15,
-			"y": 10
 		},
 		{
 			"id": 3,
@@ -213,6 +203,21 @@
 			"id": 0,
 			"x": 7,
 			"y": 9
+		},
+		{
+			"id": 2,
+			"x": 16,
+			"y": 10
+		},
+		{
+			"id": 1,
+			"x": 14,
+			"y": 10
+		},
+		{
+			"id": 5,
+			"x": 9,
+			"y": 16
 		}
 	],
 	"meta": {
@@ -221,6 +226,6 @@
 	},
 	"story": {
 		"char_name": "Avatar",
-		"narrative": "est un personnage qui doit aller dans le coin en haut à gauche. L'intéraction avec les carrés [color=blue]Bleus[/color], [color=red]Rouges[/color] et [color=green]Verts[/color] dépend de sa propre couleur."
+		"narrative": "est un personnage qui doit aller dans le coin en haut à gauche. L'intéraction avec les carrés [color=red]Rouges[/color], [color=green]Verts[/color] et [color=blue]Bleus[/color] dépend de sa propre couleur."
 	}
 }

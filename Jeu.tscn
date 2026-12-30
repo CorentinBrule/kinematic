@@ -31,11 +31,11 @@ date = {
 "year": 2023
 }
 char_name = "Avatar"
-narrative = "est un personnage qui doit aller dans le coin en haut à gauche. L'intéraction avec les carrés [color=blue]Bleus[/color], [color=red]Rouges[/color] et [color=green]Verts[/color] dépend de sa propre couleur."
+narrative = "est un personnage qui doit aller dans le coin en haut à gauche. L'intéraction avec les carrés [color=red]Rouges[/color], [color=green]Verts[/color] et [color=blue]Bleus[/color] dépend de sa propre couleur."
 metadata/_edit_lock_ = true
 
 [node name="TileMap" parent="Niveau" unique_id=682005071 instance=ExtResource("10")]
-tile_map_data = PackedByteArray("AAAHAA4AAAAAAAAAAAADAAUABAAAAAAAAAADAAYAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAIAA8AAAAAAAAAAAAIABAAAAAAAAAAAAAJABEAAAAAAAAAAAAJABIAAAAAAAAAAAAKABMAAAAAAAAAAAAKABQAAAAAAAAAAAALABUAAAAAAAAAAAARABUAAQAAAAAAAAAGAAsAAAAAAAAAAAAPABUAAgAAAAAAAAATABUAAwAAAAAAAAANABUABAAAAAAAAAASAAoAAwAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAQAAoAAQAAAAAAAAAOAAoAAgAAAAAAAAAVAAIABQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAHAA4AAAAAAAAAAAADAAUABAAAAAAAAAADAAYAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAIAA8AAAAAAAAAAAAIABAAAAAAAAAAAAAJABEAAAAAAAAAAAAJABIAAAAAAAAAAAAKABMAAAAAAAAAAAAKABQAAAAAAAAAAAALABUAAAAAAAAAAAARABUAAgAAAAAAAAAGAAsAAAAAAAAAAAAPABUAAQAAAAAAAAATABUAAwAAAAAAAAANABUABAAAAAAAAAASAAoAAwAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAQAAoAAgAAAAAAAAAOAAoAAQAAAAAAAAAJABAABQAAAAAAAAA=")
 
 [node name="Avatar" parent="Niveau" unique_id=783970487 instance=ExtResource("2")]
 process_mode = 1
@@ -73,19 +73,23 @@ xbox_button = "RT"
 metadata/_edit_lock_ = true
 
 [node name="Téléporter" parent="Niveau/Avatar" unique_id=1355889284 instance=ExtResource("4")]
+tp_distance = 32.0
+tp_cooldown = 50.0
 xbox_button = "Y"
 metadata/_edit_lock_ = true
 
 [node name="Double Sauter" parent="Niveau/Avatar" unique_id=986407558 instance=ExtResource("12_ygcwj")]
+tp_distance = 31.0
+tp_cooldown = 50.0
 xbox_button = "A"
 metadata/_edit_lock_ = true
 
 [node name="Détruire" parent="Niveau/Avatar" unique_id=475182210 instance=ExtResource("6")]
-xbox_button = "B"
+xbox_button = "X"
 metadata/_edit_lock_ = true
 
 [node name="Protéger" parent="Niveau/Avatar" unique_id=291134350 instance=ExtResource("3")]
-xbox_button = "X"
+xbox_button = "B"
 metadata/_edit_lock_ = true
 
 [node name="Sequencer" parent="." unique_id=2035718394 instance=ExtResource("13_a6blm")]
@@ -102,3 +106,4 @@ visible = false
 [connection signal="item_change" from="Niveau/Avatar" to="." method="_on_Avatar_item_change"]
 [connection signal="item_change" from="Niveau/Avatar" to="Niveau" method="_on_avatar_item_change"]
 [connection signal="ready" from="Niveau/Avatar" to="Niveau" method="_on_Avatar_ready"]
+[connection signal="visibility_changed" from="Menu" to="Menu" method="_on_visibility_changed"]
