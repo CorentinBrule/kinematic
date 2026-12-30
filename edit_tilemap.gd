@@ -10,7 +10,6 @@ var tileMap_source_path := "/root/Jeu/Niveau/TileMap"
 
 const save_lib = preload("res://save_lib.gd")
 
-var textures = []
 const nsize = 20  # grid size (if is a square)
 const cell_offset = 2 # offset from the start of the cells (the wall)
 
@@ -31,11 +30,8 @@ func _ready():
 	var tileSet = tileMap_source.tile_set
 	for i in range(tileSet.get_source_count()):
 		var source = tileSet.get_source(i)
-		textures.append(source.texture)
+		tiles.add_item(tileMap_source.colors_name[i], source.texture)
 	
-	for texture in textures:
-		var file_name = texture.get_path().split("/")[-1]
-		tiles.add_item(file_name,texture)
 	tiles.select(0)
 	select_tile(0)
 	reload_tilemap()

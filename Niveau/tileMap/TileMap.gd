@@ -13,6 +13,15 @@ var all_cells = []
 var all_objs = []
 var all_transition_steps:int
 
+var rouge = load("res://Niveau/tileMap/Rouge.tscn")
+var vert = load("res://Niveau/tileMap/Vert.tscn")
+var bleu = load("res://Niveau/tileMap/Bleu.tscn")
+var checkpoint = load("res://Niveau/tileMap/Checkpoint.tscn")
+var colorSwap = load("res://Niveau/tileMap/ColorSwap.tscn")
+
+var colors = [null, rouge, vert, bleu, checkpoint, colorSwap] # follow tile ID order, 0 is not interactive
+var colors_name = ["Terrain", "Rouge", "Vert", "Bleu", "Checkpoint", "ColorSwap"] 
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$"Repères".hide()
@@ -108,14 +117,6 @@ func fill_interactives():
 	clean_interactives()
 	# peut-être load une seule fois ?
 	var tilesize = rendering_quadrant_size
-	var rouge = load("res://Niveau/tileMap/Rouge.tscn")
-	var vert = load("res://Niveau/tileMap/Vert.tscn")
-	var bleu = load("res://Niveau/tileMap/Bleu.tscn")
-	var checkpoint = load("res://Niveau/tileMap/Checkpoint.tscn")
-	var colorSwap = load("res://Niveau/tileMap/ColorSwap.tscn")
-	
-	var colors = ["",rouge,vert,bleu,checkpoint,colorSwap]
-	var colors_name = ["","Rouge","Vert","Bleu","Checkpoint","ColorSwap"]
 	
 	var tiles = get_used_cells()
 	for t in tiles:
