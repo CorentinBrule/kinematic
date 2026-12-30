@@ -37,7 +37,7 @@ func _process(delta):
 			if i >= 0 and i < all_cells.size():
 				var cell = all_cells[i]
 				if is_reverse_transition: # end level, hide the current tilemap
-					set_cell(cell,5,Vector2i(0,0))
+					set_cell(cell,-1,Vector2i(0,0))
 				else: # start level, reveal tilemap
 					set_cell(cell,0,Vector2i(0,0))
 				transition_step += transition_direction
@@ -85,7 +85,7 @@ func prepare_transition(reverse:bool = false):
 		transition_step = 0
 		transition_direction = 1
 		for cell in all_cells:
-			set_cell(cell,5,Vector2i(0,0))
+			set_cell(cell,-1,Vector2i(0,0))
 	else:
 		transition_direction = -1
 		transition_step = all_transition_steps - 1 
@@ -99,7 +99,7 @@ func init_lights():
 	var tiles = get_used_cells()
 	var tiles_to_light = []
 	for tile in tiles:
-		if get_cell_source_id(tile) != 4: #if not a checkpoint
+		if get_cell_source_id(tile) < 4 : #if not a checkpoint or other trigger tile
 			tiles_to_light.append(tile)
 	$TileMap_lights.set_cells_terrain_connect(tiles_to_light,0,0)
 
@@ -111,10 +111,11 @@ func fill_interactives():
 	var rouge = load("res://Niveau/tileMap/Rouge.tscn")
 	var vert = load("res://Niveau/tileMap/Vert.tscn")
 	var bleu = load("res://Niveau/tileMap/Bleu.tscn")
-	var trigger = load("res://Niveau/tileMap/Trigger.tscn")
+	var checkpoint = load("res://Niveau/tileMap/Checkpoint.tscn")
+	var colorSwap = load("res://Niveau/tileMap/ColorSwap.tscn")
 	
-	var colors = ["",rouge,vert,bleu,trigger]
-	var colors_name = ["","Rouge","Vert","Bleu","Trigger"]
+	var colors = ["",rouge,vert,bleu,checkpoint,colorSwap]
+	var colors_name = ["","Rouge","Vert","Bleu","Checkpoint","ColorSwap"]
 	
 	var tiles = get_used_cells()
 	for t in tiles:

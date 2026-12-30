@@ -9,11 +9,11 @@ func _ready():
 func _on_Trigger_body_entered(body):
 	if body.name == "Avatar":
 		if not active:
-			action()
 			for node in get_parent().get_children():
-				if "Trigger" in node.name:
+				if "Checkpoint" in node.name:
 					node.deactive()
-			activate(body)
+		action()
+		activate(body)
 
 func action():
 	var new_pos = Vector2(position.x , position.y)

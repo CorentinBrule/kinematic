@@ -77,7 +77,7 @@ func text_transition(reverse:bool = false, speed:float = 0.01):
 func init():
 	avatar = get_parent().get_node("Avatar")
 	$"%char_name".text = get_parent().char_name
-	$"%char_name".set("theme_override_colors/font_color", avatar.colors_val[avatar.my_color])
+	$"%char_name".set("theme_override_colors/font_color", avatar.colors_val[avatar.color])
 	$"%narrative".text = get_parent().narrative
 	
 	init_items_actions()
@@ -188,6 +188,13 @@ func adapt_interface():
 		$outGameGUI/HBoxContainer_gauche.position.x = ($outGameGUI/HBoxContainer_gauche.size.x*-1)
 		$outGameGUI/meta.position.x = ($outGameGUI/HBoxContainer_gauche.size.x*-1)
 		$"%bas_droit".size.x = $outGameGUI/HBoxContainer_droit.size.x
+
+func update_color():
+	$"%char_name".set("theme_override_colors/font_color", avatar.colors_val[avatar.color])
+	for gui_action in $"%ActionsContainer".get_children():
+		if gui_action.has_interaction:
+			gui_action.update_target_color()
+			
 
 func _input(event):
 	if event is InputEventKey:

@@ -9,8 +9,10 @@ var no_item_action = false
 var action
 var action_name = ""
 
-var has_progress = false
-var has_cooldown = false
+var has_progress := false
+var has_cooldown := false
+var has_interaction := false
+var interaction_color
 
 @onready var texture_progress = $%inaction_progress
 @onready var texture_cooldown = $%cooldown_cache
@@ -68,6 +70,9 @@ func init_item(_item):
 		has_cooldown = true
 	if item.visible == false: 
 		hide()
+	if item.get("has_interaction"):
+		has_interaction = true
+		update_target_color()
 	
 	if global_input_type == "xbox" and item["xbox_button"] != "":
 		input_type = "xbox"
@@ -91,14 +96,19 @@ func init():
 		$%input_label.text = key_name
 		$%input_label.show()
 		$%input_texture.hide()
-
 	else:
 		var loaded = load_input_texture(input_type, key_name)
 		if loaded:
 			$%input_texture.show()
 			$%input_label.hide()
+	
+	if has_interaction:
+		$%target.visible = true
+		$%target
 	$%input_label.set("theme_override_colors/font_color", key_color)
 	$%inaction_progress.tint_progress = key_color
+	
+	
 
 func load_input_texture(input_name:String, button_name:String):
 	var texture_path = "res://assets/"+input_name+"_"+button_name+"_21x21.png"
@@ -116,6 +126,15 @@ func update():
 	else:
 		init_no_item()
 
+func update_target_color():
+	if item.interaction_target_color == -1:
+		interaction_color = item.get_parent().colors_val[item.get_parent().color_malus]
+	elif item.interaction_target_color == 0:
+		interaction_color = item.get_parent().colors_val[item.get_parent().color]
+	elif item.interaction_target_color == 1:
+		interaction_color = item.get_parent().colors_val[item.get_parent().color_bonus]
+	%target.color = interaction_color
+	
 func _process(delta):
 	if not Engine.is_editor_hint():
 		if item:

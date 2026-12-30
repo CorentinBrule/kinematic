@@ -129,6 +129,7 @@ layout_mode = 2
 material = SubResource("14")
 layout_mode = 2
 theme = ExtResource("2_aqglx")
+no_item_action = false
 metadata/_edit_horizontal_guides_ = [16.0, 13.0]
 
 [node name="ActionsContainerTouch" type="VBoxContainer" parent="outGameGUI/HBoxContainer_droit/VBoxContainer" unique_id=938585532]

@@ -34,6 +34,9 @@ var effect_time = 0
 var cooldown_percent = 0
 var progress_percent = 0
 
+var has_interaction:bool = false
+var interaction_target_color:int = 0
+
 var action = false
 
 func _ready():

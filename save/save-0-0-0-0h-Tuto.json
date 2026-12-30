@@ -2,7 +2,7 @@
 	"character": {
 		"properties": {
 			"GRAVITY": 500.0,
-			"my_color": 2,
+			"color": 2,
 			"start_position": "(344.0, 344.0)"
 		},
 		"stuff": [

@@ -32,6 +32,7 @@ func _ready():
 func _input(event):
 	if event.is_action_pressed("reset"):
 		clean_death_marks()
+		$Avatar.start_color = $Avatar._color
 		$Avatar.start_position_ingame = $Avatar.start_position
 		$Avatar.death()
 	

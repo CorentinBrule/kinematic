@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c6eplu6ctov8j"]
+
+[ext_resource type="Script" uid="uid://belohk1n0yu8k" path="res://Niveau/tileMap/ColorSwap.gd" id="1_wpmmi"]
+[ext_resource type="Texture2D" uid="uid://drv1bkjjj6dgi" path="res://assets/icon-16.png" id="2_wpmmi"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(16, 16)
+
+[sub_resource type="Shader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="3"]
+render_priority = 0
+shader = SubResource("2")
+
+[sub_resource type="Animation" id="Animation_wpmmi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_copii"]
+resource_name = "rotate"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d1cjd"]
+_data = {
+&"RESET": SubResource("Animation_wpmmi"),
+&"rotate": SubResource("Animation_copii")
+}
+
+[node name="ColorSwap" type="Area2D" unique_id=274203307]
+collision_mask = 15
+script = ExtResource("1_wpmmi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1437105929]
+shape = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=987181006]
+material = SubResource("3")
+texture = ExtResource("2_wpmmi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1050083836]
+reset_on_save = false
+libraries/ = SubResource("AnimationLibrary_d1cjd")
+autoplay = &"rotate"
+
+[connection signal="body_entered" from="." to="." method="_on_Trigger_body_entered"]

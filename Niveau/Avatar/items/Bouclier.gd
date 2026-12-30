@@ -12,6 +12,8 @@ func _init():
 	keyboard_key_scancode = OS.find_keycode_from_string("p")
 	has_cooldown = true
 	has_effect = true
+	has_interaction = true
+	interaction_target_color = -1 # -1 in color wheel (malus)
 	# noms de variables et leur valeur par défaut au reset
 	initial_state = {
 		"action" : false

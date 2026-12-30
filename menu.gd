@@ -35,7 +35,7 @@ func init(list_save_files):
 		if save_file.story.char_name != "":
 			clean_text += " - " + save_file.story.char_name
 		
-		var color_id = save_file.character.properties.my_color
+		var color_id = save_file.character.properties.color
 		var color_texture = load(color_textures[color_id])
 		var idx = %Save_files_list.add_item(clean_text, color_texture)
 		%Save_files_list.set_item_tooltip_enabled(idx, false)

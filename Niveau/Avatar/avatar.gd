@@ -7,9 +7,10 @@ const ItemClass = preload("res://Niveau/Avatar/Item.gd")
 # Color effect
 var colors_name = ["Rouge","Vert","Bleu"]
 var colors_val = [Color(1,0,0,1),Color(0,1,0,1),Color(0,0,1,1)]
-@export_enum("Rouge", "Vert", "Bleu") var my_color: int: set = change_color # (int, )
-var color_bonus
-var color_malus
+@export_enum("Rouge", "Vert", "Bleu") var _color: int: set = set_color # (int, )
+var color:int
+var color_bonus:int
+var color_malus:int
 # Member variables
 @export var GRAVITY = 500.0 # pixels/second/second
 var gravity = 0.0
@@ -53,6 +54,8 @@ var start_position_ingame
 signal color_change
 signal item_change
 
+@onready var start_color = color 
+
 func _ready():
 	if get_parent().has_node("Sequencer"):
 		sequencer = get_parent().get_node("Sequencer")
@@ -63,10 +66,12 @@ func init():
 	position = start_position
 	$Color.global_position.x = round(start_position.x) - 8
 	$Color.global_position.y = round(start_position.y) - 8
-	my_color = int(my_color)
-	color_bonus  = (my_color + 1)%3
-	color_malus = my_color - 1
-	$Color.color = colors_val[my_color]
+	color = int(color)
+	color_bonus  = (color + 1)%3
+	color_malus = color - 1
+	if color_malus < 0:
+		color_malus = 2
+	$Color.color = colors_val[color]
 	for item in get_items():
 		item.init()
 
@@ -104,7 +109,7 @@ func _physics_process(delta):
 				if collision_color == "TileMap":
 					touch_plat(collision)
 				#si même couleur
-				elif collision_color.find(colors_name[my_color]) != -1 :
+				elif collision_color.find(colors_name[color]) != -1 :
 					touch_same(collision)
 				#si couleur bonus
 				elif collision_color.find(colors_name[color_bonus]) != -1:
@@ -122,7 +127,7 @@ func _physics_process(delta):
 #					if tile_id == 0:
 #						touch_plat(collision)
 #					#si même couleur
-#					elif tile_id == my_color:
+#					elif tile_id == color:
 #						touch_same(collision)
 #					#si couleur bonus
 #					elif tile_id == color_bonus:
@@ -284,6 +289,7 @@ func life():
 	old_pos = start_position_ingame
 	$Color.global_position.x = round(global_position.x) - 8
 	$Color.global_position.y = round(global_position.y) - 8
+	change_color(start_color, true)
 	set_process(true)
 	set_physics_process(true)
 	set_process_input(true)
@@ -335,10 +341,21 @@ func get_active_items():
 			items.append(child)
 	return items
 
-## changement live dans l'éditeur
-func change_color(new_color):
-	my_color = new_color
-	if Engine.is_editor_hint():
+## setter only for editor tool
+func set_color(new_color):
+	change_color(new_color, true)
+	_color = new_color
+
+
+func change_color(new_color, signa = false):
+	color = new_color
+	get_node("Color").color = colors_val[color]
+	color_bonus  = (color + 1)%3
+	color_malus = color - 1
+	if color_malus < 0:
+		color_malus = 2
+	#if Engine.is_editor_hint():
+	if signa:
 		emit_signal("color_change")
 
 func _on_item_visibility_changed():
@@ -355,6 +372,10 @@ func change_start_position(value):
 	start_position = value
 	if Engine.is_editor_hint():
 		position = start_position
+
+func colorSwap():
+	var next_color = (color + 1)%3
+	change_color(next_color, true)
 
 
 func _on_child_entered_tree(node: Node) -> void:
